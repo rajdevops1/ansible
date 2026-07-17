@@ -5,3 +5,11 @@
   tasks:
     - name: Test connectivity
       ping:
+    
+    - name: List files in home directory
+      command: ls -l
+      register: ls_output
+
+    - name: Display output
+      debug:
+        var: ls_output.stdout_lines
